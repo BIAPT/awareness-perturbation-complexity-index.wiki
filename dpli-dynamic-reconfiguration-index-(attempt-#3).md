@@ -104,3 +104,8 @@ The weight matrix is then use to calculate the difference matrix which will redu
 
 From all of these figures what we can see is that there is a wider dynamic range for the weighted version which makes sense since we are weighting stuff down heavily.
 
+When running the dpli-dri algorithm on these similarity matrices we get the following:
+
+![dPLI-DRI-3](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/dpli_dri_3.png)
+
+Which is similar to what we had before except with increased values everywhere. Also, the participant WSAS22 gained proportionally more dpli-dri. This participant had a different dpli similarity matrix than the other with high phase lead/lag shift only within the occipital region.
