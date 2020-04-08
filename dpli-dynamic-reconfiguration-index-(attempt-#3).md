@@ -6,7 +6,7 @@ However Dr. Blain-Moraes put forward the idea to weight more heavily the differe
 
 To take this into account we went with a different way of constructing the similarity matrices.
 
-## Weighted Lead/Lag Shift Similarity Matrices
+# Weighted Lead/Lag Shift Similarity Matrices
 Given two matrices `matrix1` and `matrix2` which are dPLI matrices at different states.
 
 First we will shift the original matrix by 0.5 to check for phase switch.
@@ -41,3 +41,66 @@ The weight matrix is then use to calculate the difference matrix which will redu
 ```matlab
     sim_matrix = 1 - (abs(matrix1 - matrix2).*weight_matrix);
 ```
+# Results for the similarity Matrices
+## WSAS05
+### Before
+![WSAS05 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS05_alpha_sim_dpli.png)
+### After
+![WSAS05 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS05_alpha_sim_dpli_augmented.png)
+
+## WSAS09
+### Before
+![WSAS09 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS09_alpha_sim_dpli.png)
+### After
+![WSAS09 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS09_alpha_sim_dpli_augmented.png)
+
+## WSAS10
+### Before
+![WSAS10 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS10_alpha_sim_dpli.png)
+### After
+![WSAS10 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS10_alpha_sim_dpli_augmented.png)
+
+## WSAS11
+### Before
+![WSAS11 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS11_alpha_sim_dpli.png)
+### After
+![WSAS11 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS11_alpha_sim_dpli_augmented.png)
+
+## WSAS12
+### Before
+![WSAS12 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS12_alpha_sim_dpli.png)
+### After
+![WSAS12 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS12_alpha_sim_dpli_augmented.png)
+
+## WSAS13
+### Before
+![WSAS13 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS13_alpha_sim_dpli.png)
+### After
+![WSAS13 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS13_alpha_sim_dpli_augmented.png)
+
+## WSAS18
+### Before
+![WSAS18 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS18_alpha_sim_dpli.png)
+### After
+![WSAS18 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS18_alpha_sim_dpli_augmented.png)
+
+## WSAS19
+### Before
+![WSAS19 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS19_alpha_sim_dpli.png)
+### After
+![WSAS19 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS19_alpha_sim_dpli_augmented.png)
+
+## WSAS20
+### Before
+![WSAS20 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS20_alpha_sim_dpli.png)
+### After
+![WSAS20 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS20_alpha_sim_dpli_augmented.png)
+
+## WSAS22
+### Before
+![WSAS22 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS22_alpha_sim_dpli.png)
+### After
+![WSAS22 Alpha Similarity dPLI](https://github.com/BIAPT/awareness-perturbation-complexity-index/blob/master/.figure/dpli_dri/WSAS22_alpha_sim_dpli_augmented.png)
+
+From all of these figures what we can see is that there is a wider dynamic range for the weighted version which makes sense since we are weighting stuff down heavily.
+
