@@ -9,36 +9,35 @@ To take this into account we went with a different way of constructing the simil
 ## Weighted Lead/Lag Shift Similarity Matrices
 Given two matrices `matrix1` and `matrix2` which are dPLI matrices at different states.
 
+First we will shift the original matrix by 0.5 to check for phase switch.
 ```matlab
     shift_matrix1 = matrix1 - 0.5;
     shift_matrix2 = matrix2 - 0.5;
 ```
 
-
-``` 
-    % Here we want to have make a matrix that will give us a 1 for crossing
-    % over and a 0 for not crossing over
-    % We check which index in both shifted matrix are positive
+Then we check which element of the matrix is phase leading or lagging
+```matlab 
     pos_matrix1 = shift_matrix1 > 0;
     pos_matrix2 = shift_matrix2 > 0;
-    % We then add these two, we will get a value of 1 (one positive one
-    % negative), 2 (both positive) or 0 (both negative)
+```
+We sum up both boolean matrices to be able to tell the difference between lead/lag switch.
+```matlab
     sign_matrix = pos_matrix1 + pos_matrix2;
-    
-    % To get the amount of crossing we put zeros everywhere and then only
-    % modify the cross matrix for the index that are actually crossing.
+```
+Finally we check the amount of crossing over in the shift matrices
+```matlab
     amount_crossing_matrix = abs(shift_matrix1 - shift_matrix2);
-    cross_matrix = amount_crossing_matrix.*(sign_matrix == 1);
-    
-    % Finally to calculate the weight matrix we put the cross matrix
-    % through the tanh function. Should give 0 for 0 values and a positive
-    % value for positive input saturating at 1. We then shift that matrix
-    % by 1 and weight it by the shift_weight. This will give us a 1 for the
-    % region which don't cross and a scaling proportional to the amount of
-    % crossing for actual cross.
+``` 
+This will allow us to create a cross matrix which will have a number for channel connection that crossed the 0.5 threshold and 0 for region which didn't cross.
+```matlab   
+   cross_matrix = amount_crossing_matrix.*(sign_matrix == 1);
+```
+
+We then use the tanh function to weight more heavily shift in phase lead/lag using the shift weight variable which tells how much the boost should be (in this case we set it to 2).
+```matlab
     weight_matrix = shift_weight*tanh(cross_matrix) + 1;
-    
-    % We finally multiply the naive version of the similarity matrix with
-    % the weight matrix.
+```
+The weight matrix is then use to calculate the difference matrix which will reduce the similarity if we have phase lead/lag crossing.
+```matlab
     sim_matrix = 1 - (abs(matrix1 - matrix2).*weight_matrix);
 ```
